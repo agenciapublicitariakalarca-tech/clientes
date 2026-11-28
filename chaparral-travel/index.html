@@ -105,6 +105,15 @@ h2 small{display:block;font-family:Manrope,sans-serif;font-size:12px;letter-spac
 .exp .vista{position:relative;aspect-ratio:16/11;overflow:hidden;background:#1a3a2e}
 .exp .vista svg,.exp .vista img{width:100%;height:100%;display:block;object-fit:cover}
 .exp .vista img{transition:transform .6s ease}.exp:hover .vista img{transform:scale(1.04)}
+.galeria{position:absolute;inset:0}
+.galeria img{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.galeria img.on{opacity:1}
+.gal{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(11,36,27,.55);backdrop-filter:blur(4px);color:#f6f0e2;font-size:22px;line-height:1;display:grid;place-items:center}
+.gal.ant{left:8px}.gal.sig{right:8px}
+.gal-puntos{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;gap:5px}
+.gal-puntos i{width:6px;height:6px;border-radius:9px;background:rgba(246,240,226,.5);transition:all .25s}
+.gal-puntos i.on{width:16px;background:#f6f0e2}
 .exp .vista::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(18,58,43,.55));pointer-events:none}
 .credito{position:absolute;right:8px;bottom:6px;z-index:1;font-size:9.5px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .exp .etiqueta{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
@@ -408,24 +417,24 @@ const WHATSAPP = "573143494191";
 const CONTACTO = { nombre:"Chaparral Travel", org:"Chaparral Travel Tour Operadora", tel:"+573143494191",
   correo:"chaparraltraveltouroperadora@gmail.com", web:"https://www.instagram.com/chaparraltravel/" };
 
-/* foto: pon el nombre de un archivo de la carpeta fotos/ (ej. "fotos/salto.jpg"); vacío = ilustración */
+/* foto: un archivo de fotos/ (ej. "fotos/salto.jpg"); fotos: ["fotos/a.jpg","fotos/b.jpg"] para varias (galería); vacío = ilustración */
 const PLANES = [
-  { id:"salto",  nombre:"Salto del Ángel", etiqueta:"Favorito", escena:"salto", foto:"fotos/salto-del-angel.jpg",
-    texto:"Una experiencia triple A: agua, adrenalina y aventura en un solo lugar.", tags:["Cascada","Charco","Aventura"] },
-  { id:"canyon", nombre:"Canyoning", etiqueta:"Nuevo", nuevo:true, escena:"canyon", foto:"fotos/canyoning.jpg",
+  { id:"salto",  nombre:"Salto del Ángel", etiqueta:"Favorito", escena:"salto", fotos:["fotos/salto-del-angel.jpg"],
+    texto:"Una experiencia triple A: agua, adrenalina y aventura en un solo lugar.", tags:["Cascada","Rapel","Aventura"] },
+  { id:"tigrera", nombre:"La Tigrera", etiqueta:"Cascada", escena:"tigrera", fotos:["fotos/la-tigrera-1.jpg","fotos/la-tigrera-2.jpg","fotos/la-tigrera-3.jpg"],
+    texto:"Una cascada que cae entre roca y selva a un pozo de agua turquesa. Para nadar y desconectarse.", tags:["Cascada","Pozo","Nadar"] },
+  { id:"canyon", nombre:"Canyoning", etiqueta:"Nuevo", nuevo:true, escena:"canyon", fotos:["fotos/canyoning.jpg"],
     texto:"Descenso de cañones entre rocas y agua. Pregunta por las próximas fechas.", tags:["Adrenalina","Cuerdas"] },
-  { id:"copete", nombre:"Cuevas de Copete", etiqueta:"Cueva", escena:"cueva2", foto:"fotos/cuevas-de-copete.jpg",
-    texto:"Otra joya subterránea para explorar con linterna y buena compañía.", tags:["Cueva","Exploración"] },
-  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", foto:"fotos/las-hermosas.jpg", credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
+  { id:"tuluni", nombre:"Cuevas de Tuluní", etiqueta:"Ancestral", escena:"cueva", fotos:["fotos/cuevas-de-tuluni-1.jpg","fotos/cuevas-de-tuluni-2.jpg"],
+    texto:"El mítico lugar ancestral y tesoro natural único del sur del Tolima, con el río corriendo entre la roca.", tags:["Espeleología","Río","Historia"] },
+  { id:"kayak", nombre:"Kayak en el río Tuluní", etiqueta:"Río", escena:"kayak", fotos:["fotos/kayak-1.jpg","fotos/kayak-2.jpg","fotos/kayak-3.jpg"],
+    texto:"Rema por las aguas del río Tuluní rodeado de montaña. Ideal para ir en grupo.", tags:["Río","Remo","En grupo"] },
+  { id:"copete", nombre:"Cuevas de Copete", etiqueta:"Cueva", escena:"cueva2", fotos:["fotos/cuevas-de-copete.jpg","fotos/cuevas-de-copete-2.jpg"],
+    texto:"El paraíso del espeleoturismo en Chaparral: estalactitas, estalagmitas y un mundo subterráneo por descubrir.", tags:["Cueva","Exploración"] },
+  { id:"mohan", nombre:"Salto del Mohán", etiqueta:"Cascada", escena:"mohan", fotos:["fotos/el-mohan-1.jpg","fotos/el-mohan-2.jpg","fotos/el-mohan-3.jpg"],
+    texto:"Una caída de agua alta entre paredes de roca y bosque, con su pozo al pie. Pura frescura.", tags:["Cascada","Pozo","Sendero"] },
+  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", fotos:["fotos/las-hermosas.jpg"], credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
     texto:"Frailejones, lagunas y niebla en la alta montaña de Chaparral.", tags:["Páramo","Caminata"] },
-  { id:"tuluni", nombre:"Cuevas de Tuluní", etiqueta:"Ancestral", escena:"cueva", foto:"",
-    texto:"El mítico lugar ancestral y tesoro natural único del sur del Tolima.", tags:["Espeleología","Historia"] },
-  { id:"kayak", nombre:"Kayak", etiqueta:"Río", escena:"kayak", foto:"",
-    texto:"Rema por las aguas de nuestros ríos rodeado de montaña.", tags:["Río","Remo"] },
-  { id:"mohan", nombre:"El Mohán", etiqueta:"Cascada", escena:"mohan", foto:"",
-    texto:"Una caída de agua escondida entre el bosque. Pura frescura.", tags:["Cascada","Sendero"] },
-  { id:"tigrera", nombre:"La Tigrera", etiqueta:"Naturaleza", escena:"tigrera", foto:"",
-    texto:"Naturaleza en estado puro al sur del Tolima. Pregúntanos por este plan.", tags:["Naturaleza"] },
 ];
 
 /* ====== ILUSTRACIONES ====== */
@@ -497,7 +506,12 @@ const ESCENAS = {
     <g fill="#0b2a1f">${[30,60,90,260,290].map((x,i)=>`<path d="m${x} ${190-i*2} 10-${30+i*4} 10 ${30+i*4}Z"/>`).join("")}</g>`
 };
 function escena(p){
-  if (p.foto) return `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">${p.credito?`<span class="credito">${p.credito}</span>`:""}`;
+  const fotos = p.fotos || (p.foto ? [p.foto] : []);
+  const cred = p.credito ? `<span class="credito">${p.credito}</span>` : "";
+  if (fotos.length > 1) return `<div class="galeria" data-i="0">${fotos.map((f,i)=>`<img src="${f}" alt="${p.nombre} · foto ${i+1}" loading="lazy" class="${i?"":"on"}">`).join("")}
+      <button class="gal ant" aria-label="Foto anterior">‹</button><button class="gal sig" aria-label="Foto siguiente">›</button>
+      <div class="gal-puntos">${fotos.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>${cred}`;
+  if (fotos.length) return `<img src="${fotos[0]}" alt="${p.nombre}" loading="lazy">${cred}`;
   return `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.nombre}">${ESCENAS[p.escena]()}</svg>`;
 }
 
@@ -520,6 +534,19 @@ PLANES.forEach((p,i) => {
   sel.insertAdjacentHTML("beforeend", `<option>${p.nombre}</option>`);
 });
 sel.insertAdjacentHTML("beforeend", `<option>Plan personalizado / grupo</option>`);
+/* galería dentro de cada tarjeta: flechas, toque en la foto y avance solo */
+function mover(g, d){
+  const imgs = g.querySelectorAll("img"), pts = g.querySelectorAll(".gal-puntos i");
+  const i = (+g.dataset.i + d + imgs.length) % imgs.length; g.dataset.i = i;
+  imgs.forEach((im,j) => im.classList.toggle("on", j === i)); pts.forEach((p,j) => p.classList.toggle("on", j === i));
+}
+document.querySelectorAll(".galeria").forEach(g => {
+  g.querySelector(".ant").onclick = e => { e.stopPropagation(); mover(g, -1); g.dataset.quieta = 1; };
+  g.querySelector(".sig").onclick = e => { e.stopPropagation(); mover(g, 1); g.dataset.quieta = 1; };
+  g.onclick = () => { mover(g, 1); g.dataset.quieta = 1; };
+});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  setInterval(() => document.querySelectorAll(".galeria:not([data-quieta])").forEach(g => mover(g, 1)), 4200);
 carril.addEventListener("scroll", () => {
   const w = carril.firstElementChild.offsetWidth + 14, i = Math.round(carril.scrollLeft / w);
   puntos.querySelectorAll("i").forEach((d,j) => d.classList.toggle("on", j === i));
