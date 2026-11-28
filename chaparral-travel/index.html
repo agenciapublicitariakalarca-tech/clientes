@@ -104,6 +104,9 @@ h2 small{display:block;font-family:Manrope,sans-serif;font-size:12px;letter-spac
   border:1px solid var(--borde);display:flex;flex-direction:column}
 .exp .vista{position:relative;aspect-ratio:16/11;overflow:hidden;background:#1a3a2e}
 .exp .vista svg,.exp .vista img{width:100%;height:100%;display:block;object-fit:cover}
+.exp .vista img{transition:transform .6s ease}.exp:hover .vista img{transform:scale(1.04)}
+.exp .vista::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(18,58,43,.55));pointer-events:none}
+.credito{position:absolute;right:8px;bottom:6px;z-index:1;font-size:9.5px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .exp .etiqueta{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
   background:rgba(11,36,27,.7);backdrop-filter:blur(6px);padding:6px 10px;border-radius:99px}
 .exp .etiqueta.nuevo{background:var(--sol);color:#1d1406}
@@ -407,18 +410,18 @@ const CONTACTO = { nombre:"Chaparral Travel", org:"Chaparral Travel Tour Operado
 
 /* foto: pon el nombre de un archivo de la carpeta fotos/ (ej. "fotos/salto.jpg"); vacío = ilustración */
 const PLANES = [
-  { id:"salto",  nombre:"Salto del Ángel", etiqueta:"Favorito", escena:"salto", foto:"",
+  { id:"salto",  nombre:"Salto del Ángel", etiqueta:"Favorito", escena:"salto", foto:"fotos/salto-del-angel.jpg",
     texto:"Una experiencia triple A: agua, adrenalina y aventura en un solo lugar.", tags:["Cascada","Charco","Aventura"] },
+  { id:"canyon", nombre:"Canyoning", etiqueta:"Nuevo", nuevo:true, escena:"canyon", foto:"fotos/canyoning.jpg",
+    texto:"Descenso de cañones entre rocas y agua. Pregunta por las próximas fechas.", tags:["Adrenalina","Cuerdas"] },
+  { id:"copete", nombre:"Cuevas de Copete", etiqueta:"Cueva", escena:"cueva2", foto:"fotos/cuevas-de-copete.jpg",
+    texto:"Otra joya subterránea para explorar con linterna y buena compañía.", tags:["Cueva","Exploración"] },
+  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", foto:"fotos/las-hermosas.jpg", credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
+    texto:"Frailejones, lagunas y niebla en la alta montaña de Chaparral.", tags:["Páramo","Caminata"] },
   { id:"tuluni", nombre:"Cuevas de Tuluní", etiqueta:"Ancestral", escena:"cueva", foto:"",
     texto:"El mítico lugar ancestral y tesoro natural único del sur del Tolima.", tags:["Espeleología","Historia"] },
-  { id:"canyon", nombre:"Canyoning", etiqueta:"Nuevo", nuevo:true, escena:"canyon", foto:"",
-    texto:"Descenso de cañones entre rocas y agua. Pregunta por las próximas fechas.", tags:["Adrenalina","Cuerdas"] },
-  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", foto:"",
-    texto:"Frailejones, lagunas y niebla en la alta montaña de Chaparral.", tags:["Páramo","Caminata"] },
   { id:"kayak", nombre:"Kayak", etiqueta:"Río", escena:"kayak", foto:"",
     texto:"Rema por las aguas de nuestros ríos rodeado de montaña.", tags:["Río","Remo"] },
-  { id:"copete", nombre:"Cuevas de Copete", etiqueta:"Cueva", escena:"cueva2", foto:"",
-    texto:"Otra joya subterránea para explorar con linterna y buena compañía.", tags:["Cueva","Exploración"] },
   { id:"mohan", nombre:"El Mohán", etiqueta:"Cascada", escena:"mohan", foto:"",
     texto:"Una caída de agua escondida entre el bosque. Pura frescura.", tags:["Cascada","Sendero"] },
   { id:"tigrera", nombre:"La Tigrera", etiqueta:"Naturaleza", escena:"tigrera", foto:"",
@@ -494,7 +497,7 @@ const ESCENAS = {
     <g fill="#0b2a1f">${[30,60,90,260,290].map((x,i)=>`<path d="m${x} ${190-i*2} 10-${30+i*4} 10 ${30+i*4}Z"/>`).join("")}</g>`
 };
 function escena(p){
-  if (p.foto) return `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">`;
+  if (p.foto) return `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">${p.credito?`<span class="credito">${p.credito}</span>`:""}`;
   return `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.nombre}">${ESCENAS[p.escena]()}</svg>`;
 }
 
