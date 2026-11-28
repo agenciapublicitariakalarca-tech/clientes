@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chaparral Travel · Naturaleza y Aventura</title>
+<meta name="description" content="Turismo de naturaleza y aventura en Chaparral, sur del Tolima: Salto del Ángel, Cuevas de Tuluní, Las Hermosas, kayak, canyoning y más. Reserva por WhatsApp.">
+<meta name="theme-color" content="#0b241b">
+<meta property="og:title" content="Chaparral Travel · Naturaleza y Aventura">
+<meta property="og:description" content="Experiencias que transforman en Chaparral, tierra de grandes. Reserva tu aventura por WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..900,50;1,9..144,500..800,50&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0b241b; --bosque:#123a2b; --musgo:#1f5a3c; --hoja:#3f8f5a;
+  --rio:#43c0b4; --sol:#f4a53e; --atardecer:#e8743b;
+  --crema:#f6f0e2; --crema2:#d9d1bd; --tenue:#a8b5a8;
+  --tarjeta:rgba(255,255,255,.06); --borde:rgba(246,240,226,.14);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Manrope,system-ui,sans-serif; color:var(--crema); background:var(--noche);
+  line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+/* curvas de nivel de fondo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; opacity:.09; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23f6f0e2' stroke-width='1'%3E%3Cpath d='M-20 80c60-40 120 30 200 0s140-50 240 10'/%3E%3Cpath d='M-20 120c70-40 130 30 210 0s140-50 230 10'/%3E%3Cpath d='M-20 160c80-40 140 30 220 0s130-50 220 10'/%3E%3Cpath d='M-20 260c60 30 130-30 200 0s150 40 240-10'/%3E%3Cpath d='M-20 300c70 30 140-30 210 0s140 40 230-10'/%3E%3Cpath d='M-20 340c80 30 150-30 220 0s130 40 220-10'/%3E%3Cellipse cx='300' cy='210' rx='40' ry='22'/%3E%3Cellipse cx='300' cy='210' rx='70' ry='40'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:400px;
+}
+.envoltura{max-width:480px;margin:0 auto;position:relative}
+a{color:inherit}
+.display{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 50;letter-spacing:-.01em}
+
+/* ---------- PORTADA ---------- */
+.portada{position:relative;min-height:640px;padding:28px 22px 0;overflow:hidden;isolation:isolate}
+.cielo{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(120% 70% at 70% 18%,#f6c46a 0,#e8743b 22%,#7d3b3a 42%,#1d3b3a 64%,var(--noche) 82%)}
+.sol{position:absolute;z-index:-2;top:96px;right:46px;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle,#fff3c9 0,#ffd27a 55%,rgba(255,210,122,0) 72%)}
+.montes{position:absolute;left:0;right:0;bottom:0;z-index:-1;width:100%;height:auto;display:block}
+.capa{will-change:transform}
+.arriba{display:flex;justify-content:space-between;align-items:center}
+.chip{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(11,36,27,.45);border:1px solid rgba(246,240,226,.25);backdrop-filter:blur(6px);
+  padding:7px 12px;border-radius:99px}
+.compartir{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(11,36,27,.45);border:1px solid rgba(246,240,226,.25);color:var(--crema);backdrop-filter:blur(6px)}
+.emblema{margin:34px auto 0;width:150px;height:150px;border-radius:50%;
+  box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 6px rgba(246,240,226,.12);overflow:hidden;background:#0d0f0e}
+.emblema img,.emblema svg{width:100%;height:100%;display:block;object-fit:cover}
+.portada h1{text-align:center;margin-top:18px;font-size:44px;line-height:1;font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.portada h1 em{display:block;font-style:italic;font-weight:600;font-size:22px;color:#ffe2a8;margin-top:8px;letter-spacing:.02em}
+.lema{text-align:center;max-width:320px;margin:14px auto 0;color:#f3e6cf;font-size:15.5px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;max-width:330px;
+  background:var(--sol);color:#1d1406;font-weight:800;font-size:17px;text-decoration:none;
+  padding:17px 22px;border-radius:99px;box-shadow:0 12px 30px rgba(244,165,62,.35),inset 0 -3px 0 rgba(0,0,0,.12);
+  transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta svg{width:22px;height:22px}
+.pulso{position:relative}
+.pulso::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--sol);animation:pulso 2.4s infinite}
+@keyframes pulso{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.datos-portada{display:flex;justify-content:center;gap:18px;margin-top:16px;font-size:13px;color:#eadfc9;font-weight:600}
+.datos-portada span{display:flex;align-items:center;gap:6px}
+.punto{width:8px;height:8px;border-radius:50%;background:#7ee08f;box-shadow:0 0 0 4px rgba(126,224,143,.2)}
+
+/* ---------- RUTA PUNTEADA ---------- */
+.ruta{display:flex;align-items:center;gap:10px;margin:0 22px;color:var(--tenue);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ruta::before,.ruta::after{content:"";flex:1;border-top:2px dashed rgba(246,240,226,.22)}
+.ruta svg{width:18px;height:18px;color:var(--sol)}
+
+section{padding:30px 22px}
+h2{font-size:30px;line-height:1.1;font-weight:800}
+h2 small{display:block;font-family:Manrope,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rio);font-weight:800;margin-bottom:8px}
+.intro{color:var(--tenue);margin-top:8px;font-size:15px}
+
+/* ---------- BOTONES DE REDES ---------- */
+.redes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.red{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--tarjeta);border:1px solid var(--borde);
+  border-radius:18px;padding:14px;transition:transform .15s,background .2s}
+.red:active{transform:scale(.97)}
+.red:hover{background:rgba(255,255,255,.1)}
+.red .ico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.red .ico svg{width:22px;height:22px}
+.red b{display:block;font-size:15px}
+.red span{display:block;font-size:12px;color:var(--tenue);line-height:1.3}
+.red.ancha{grid-column:1/-1}
+.ig .ico{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.fb .ico{background:#1877f2}
+.tt .ico{background:#000;box-shadow:inset -2px -2px 0 #fe2c55,inset 2px 2px 0 #25f4ee}
+.wa .ico{background:#25d366}
+.tel .ico{background:var(--rio);color:#06302c}
+.mail .ico{background:var(--crema);color:var(--noche)}
+
+/* ---------- EXPERIENCIAS ---------- */
+.carril{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 22px 10px;margin:0 -22px;scrollbar-width:none}
+.carril::-webkit-scrollbar{display:none}
+.exp{flex:none;width:82%;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:var(--bosque);
+  border:1px solid var(--borde);display:flex;flex-direction:column}
+.exp .vista{position:relative;aspect-ratio:16/11;overflow:hidden;background:#1a3a2e}
+.exp .vista svg,.exp .vista img{width:100%;height:100%;display:block;object-fit:cover}
+.exp .etiqueta{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(11,36,27,.7);backdrop-filter:blur(6px);padding:6px 10px;border-radius:99px}
+.exp .etiqueta.nuevo{background:var(--sol);color:#1d1406}
+.exp .cuerpo{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.exp h3{font-family:Fraunces,serif;font-size:24px;line-height:1.1;font-weight:700}
+.exp p{color:var(--crema2);font-size:14.5px;margin-top:6px;flex:1}
+.niveles{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.niveles span{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:rgba(67,192,180,.14);color:#9fe7df}
+.exp .pedir{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:14.5px;
+  padding:12px;border-radius:14px;background:rgba(246,240,226,.1);border:1px solid var(--borde)}
+.exp .pedir:hover{background:rgba(246,240,226,.18)}
+.puntos{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.puntos i{width:7px;height:7px;border-radius:99px;background:rgba(246,240,226,.25);transition:all .25s}
+.puntos i.on{width:22px;background:var(--sol)}
+
+/* ---------- RESERVA ---------- */
+.reserva{margin:0 22px;border-radius:26px;padding:24px 20px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#1f5a3c 0,#123a2b 60%,#0f3226 100%);border:1px solid var(--borde)}
+.reserva::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,165,62,.35),rgba(244,165,62,0) 70%)}
+.campo{margin-top:14px;position:relative;z-index:1}
+.campo label{display:block;font-size:13px;font-weight:700;color:var(--crema2);margin-bottom:6px}
+.campo input,.campo select{width:100%;font:inherit;font-size:16px;color:var(--crema);background:rgba(11,36,27,.55);
+  border:1px solid rgba(246,240,226,.2);border-radius:14px;padding:13px 14px;outline:none;appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f6f0e2' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.campo input:focus,.campo select:focus{border-color:var(--sol);box-shadow:0 0 0 3px rgba(244,165,62,.25)}
+.campo option{color:#111}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contador{display:flex;align-items:center;background:rgba(11,36,27,.55);border:1px solid rgba(246,240,226,.2);border-radius:14px;overflow:hidden}
+.contador button{width:46px;height:48px;font-size:22px;background:none;border:0;color:var(--crema);cursor:pointer}
+.contador output{flex:1;text-align:center;font-weight:800;font-size:17px}
+.enviar{position:relative;z-index:1;width:100%;margin-top:18px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16.5px;
+  display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border-radius:99px;background:#25d366;color:#05301a;
+  box-shadow:0 10px 26px rgba(37,211,102,.3)}
+.enviar svg{width:22px;height:22px}
+.nota{position:relative;z-index:1;font-size:12.5px;color:var(--tenue);text-align:center;margin-top:10px}
+
+/* ---------- QUÉ LLEVAR ---------- */
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.lista label{display:flex;align-items:center;gap:10px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:12px;
+  font-size:14px;font-weight:600;cursor:pointer;user-select:none;transition:background .2s}
+.lista input{appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(246,240,226,.35);display:grid;place-items:center;transition:all .2s}
+.lista input:checked{background:var(--rio);border-color:var(--rio)}
+.lista input:checked::after{content:"";width:6px;height:11px;border:solid #06302c;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.lista label:has(input:checked){background:rgba(67,192,180,.12)}
+.lista label:has(input:checked) span{text-decoration:line-through;opacity:.6}
+.listo{margin-top:12px;font-size:13.5px;color:var(--rio);font-weight:700;text-align:center;min-height:20px}
+
+/* ---------- POR QUÉ ---------- */
+.valores{display:grid;gap:12px;margin-top:16px}
+.valor{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--tarjeta);border:1px solid var(--borde)}
+.valor .num{flex:none;font-family:Fraunces,serif;font-weight:800;font-size:30px;line-height:1;color:var(--sol);width:34px}
+.valor b{display:block;font-size:16px}
+.valor span{color:var(--tenue);font-size:14px}
+
+/* ---------- UBICACIÓN ---------- */
+.mapa{margin-top:16px;display:block;text-decoration:none;border-radius:var(--r);overflow:hidden;border:1px solid var(--borde);background:var(--bosque)}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa div{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.mapa div span{font-weight:600;font-size:13px;color:var(--tenue);display:block}
+.flecha{width:40px;height:40px;border-radius:50%;background:var(--sol);color:#1d1406;display:grid;place-items:center;flex:none}
+
+/* ---------- GUARDAR ---------- */
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.accion{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:16px 10px;border-radius:18px;cursor:pointer;
+  background:var(--tarjeta);border:1px solid var(--borde);color:var(--crema);font:inherit;font-weight:700;font-size:14px;text-decoration:none}
+.accion svg{width:26px;height:26px;color:var(--rio)}
+
+footer{padding:34px 22px 44px;text-align:center}
+.lema-grande{font-size:34px;line-height:1.05;font-weight:800}
+.lema-grande em{color:var(--sol);font-style:italic}
+.tags{margin-top:12px;color:var(--tenue);font-size:13px;font-weight:600}
+.firma{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:12px;color:var(--tenue);text-decoration:none;
+  padding:8px 14px;border-radius:99px;border:1px solid var(--borde)}
+.firma b{color:#9be15d}
+
+.flotante{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.4);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+.flotante.ver{transform:scale(1)}
+.flotante svg{width:30px;height:30px;color:#fff}
+.aviso{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;z-index:30;background:var(--crema);color:var(--noche);
+  font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;transition:all .3s;pointer-events:none}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+.aparece{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.aparece.ya{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .aparece{opacity:1;transform:none}
+}
+@media (min-width:600px){
+  body{padding:24px 0}
+  .envoltura{border-radius:34px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid var(--borde);background:var(--noche)}
+}
+</style>
+</head>
+<body>
+<div class="envoltura">
+
+<!-- ================= PORTADA ================= -->
+<header class="portada">
+  <div class="cielo"></div><div class="sol capa" data-v=".42"></div>
+  <svg class="montes" viewBox="0 0 480 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a5a"/><stop offset="1" stop-color="#3b3446"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4c45"/><stop offset="1" stop-color="#1c3a33"/></linearGradient>
+      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4634"/><stop offset="1" stop-color="#123a2b"/></linearGradient>
+      <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#a6e6e0"/></linearGradient>
+    </defs>
+    <g class="capa" data-v=".32"><path fill="url(#m1)" d="M0 170 60 120l40 26 70-74 54 48 46-36 64 60 50-40 96 66v200H0Z"/>
+      <path fill="#f6e7d8" opacity=".75" d="m170 72 20 18-12-3-10 9-8-8-10 6Z"/></g>
+    <g class="capa" data-v=".22"><path fill="url(#m2)" d="M0 220c40-30 70-60 110-52s60 34 100 20 70-60 120-58 70 46 150 40v190H0Z"/></g>
+    <g class="capa" data-v=".12">
+      <path fill="url(#m3)" d="M0 260c50-10 80-40 130-30 30 6 40 24 64 22V360H0Z"/>
+      <!-- acantilado con cascada (Salto del Ángel) -->
+      <path fill="#163f2f" d="M300 360V200c10-14 18-30 34-32 14-2 22 10 32 12 30 6 50-14 114-8v188Z"/>
+      <rect x="331" y="178" width="18" height="150" fill="url(#agua)" opacity=".9"/>
+      <g fill="#fff" opacity=".7"><rect x="334" y="190" width="2" height="40"/><rect x="341" y="210" width="2" height="50"/><rect x="345" y="182" width="1.5" height="30"/></g>
+      <ellipse cx="340" cy="330" rx="40" ry="9" fill="#bff1ec" opacity=".55"/>
+    </g>
+    <g class="capa" data-v=".04">
+      <path fill="#0f3326" d="M0 300c60-20 100-10 150 4s110 10 160-6 120-14 170 4v58H0Z"/>
+      <!-- árboles -->
+      <g fill="#0b2a1f">
+        <path d="m40 300 14-40 14 40Z"/><path d="m62 304 12-34 12 34Z"/><path d="m410 300 14-44 14 44Z"/><path d="m436 306 11-30 11 30Z"/><path d="m386 308 10-26 10 26Z"/>
+      </g>
+      <!-- ruta punteada con pin -->
+      <path d="M30 352c60-30 120 10 190-14s120-34 210-6" fill="none" stroke="#f6f0e2" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8" class="trazo"/>
+      <g transform="translate(424 316)"><path fill="#f4a53e" d="M0-22c-7 0-12 5-12 12 0 9 12 22 12 22S12-1 12-10c0-7-5-12-12-12Z"/><circle cy="-10" r="4.5" fill="#0b241b"/></g>
+    </g>
+    <path fill="#0b241b" d="M0 344c80-8 160 6 240 0s160-10 240 0v16H0Z"/>
+  </svg>
+
+  <div class="arriba">
+    <span class="chip">Tour operadora · Sur del Tolima</span>
+    <button class="compartir" id="compartir" aria-label="Compartir esta página">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v14"/></svg>
+    </button>
+  </div>
+
+  <!-- Emblema: si existe logo.png en esta carpeta se muestra ese; si no, el emblema dibujado -->
+  <div class="emblema" id="emblema">
+    <svg viewBox="0 0 200 200" aria-label="Chaparral Travel">
+      <defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+        <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5a3c"/><stop offset="1" stop-color="#0f2a1f"/></linearGradient></defs>
+      <g clip-path="url(#c)">
+        <rect width="200" height="200" fill="#0d0f0e"/>
+        <path fill="url(#eg)" d="M0 120 40 78l22 18 34-44 30 30 22-16 52 46v90H0Z" opacity=".95"/>
+        <path fill="#f6f0e2" d="m96 52 10 12-7-2-5 6-4-5-6 3Z" opacity=".85"/>
+        <text x="100" y="58" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="13" fill="#f6f0e2" opacity=".85">tours</text>
+        <text x="100" y="112" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="27" fill="#fff" letter-spacing="1">CHAPARRAL</text>
+        <text x="100" y="138" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="27" fill="#fff" letter-spacing="3">TRAVEL</text>
+        <text x="100" y="151" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="6.5" fill="#cfd8cf" letter-spacing="2.2">TOUR OPERADORA</text>
+        <path d="M44 170c30 14 70-10 110 6" fill="none" stroke="#f6f0e2" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+        <path fill="#f6f0e2" d="M40 156c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7Z"/><circle cx="40" cy="163" r="2.4" fill="#0d0f0e"/>
+        <path fill="#f6f0e2" d="m160 166 12-4-2-3-6 1-7-7-2 1 4 7-5 2-2-2-2 1 3 4Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <h1 class="display">Chaparral Travel<em>Naturaleza y Aventura</em></h1>
+  <p class="lema">Conecta con un territorio mágico al sur del Tolima. Experiencias que transforman en <b>Chaparral, tierra de grandes</b>.</p>
+  <a class="cta pulso" id="cta" href="#" data-wa="Hola Chaparral Travel 👋 Vi su página y quiero reservar una aventura.">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7a11 11 0 0 1-4.4-3.9c-.3-.5-1-1.5-1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.2 1.7 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+    Reserva tu aventura
+  </a>
+  <div class="datos-portada"><span><i class="punto"></i>Atendemos todos los días</span><span>📍 Chaparral, Tolima</span></div>
+  <div style="height:150px"></div>
+</header>
+
+<div class="ruta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>Síguenos</div>
+
+<!-- ================= REDES ================= -->
+<section class="aparece">
+  <h2 class="display"><small>Estamos en todas</small>Míranos antes de venir</h2>
+  <p class="intro">Fotos, videos y las salidas de la semana.</p>
+  <div class="redes">
+    <a class="red ig" href="https://www.instagram.com/chaparraltravel/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>
+      <span><b>Instagram</b><span>@chaparraltravel</span></span></a>
+    <a class="red tt" href="https://www.tiktok.com/@chaparraltravel" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></span>
+      <span><b>TikTok</b><span>@chaparraltravel</span></span></a>
+    <a class="red fb" href="https://www.facebook.com/p/Chaparral-Travel-61568412372175/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8v3.2h2.6V22H14v-10.3h2.6l.4-3.2Z"/></svg></span>
+      <span><b>Facebook</b><span>Chaparral Travel</span></span></a>
+    <a class="red wa" href="#" data-wa="Hola Chaparral Travel 👋 Quiero información sobre sus planes.">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7a11 11 0 0 1-4.4-3.9c-.3-.5-1-1.5-1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.2 1.7 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span>
+      <span><b>WhatsApp</b><span>314 349 4191</span></span></a>
+    <a class="red tel" href="tel:+573143494191">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+      <span><b>Llamar</b><span>Atención directa</span></span></a>
+    <a class="red mail" href="mailto:chaparraltraveltouroperadora@gmail.com?subject=Quiero%20informaci%C3%B3n%20de%20sus%20planes">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>
+      <span><b>Correo</b><span>Grupos y colegios</span></span></a>
+  </div>
+</section>
+
+<div class="ruta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m2 20 7-12 4 6 3-4 6 10Z"/></svg>Experiencias</div>
+
+<!-- ================= EXPERIENCIAS ================= -->
+<section class="aparece" style="padding-bottom:10px">
+  <h2 class="display"><small>Elige tu aventura</small>Lo mejor de nuestra tierra</h2>
+  <p class="intro">Desliza para ver los planes y pregunta por el que más te guste.</p>
+  <div class="carril" id="carril"></div>
+  <div class="puntos" id="puntos"></div>
+</section>
+
+<div class="ruta" style="margin-top:20px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V9h14Z"/></svg>Reserva</div>
+
+<!-- ================= RESERVA ================= -->
+<section class="aparece" style="padding-left:0;padding-right:0">
+  <form class="reserva" id="reserva">
+    <h2 class="display" style="position:relative;z-index:1"><small style="color:#ffd27a">En 30 segundos</small>Arma tu plan</h2>
+    <p class="intro" style="position:relative;z-index:1;color:#cfe0d2">Llena esto y te llega listo a nuestro WhatsApp.</p>
+    <div class="campo"><label for="f-plan">¿Qué quieres vivir?</label><select id="f-plan"></select></div>
+    <div class="fila">
+      <div class="campo"><label for="f-fecha">Fecha</label><input type="date" id="f-fecha"></div>
+      <div class="campo"><label>Personas</label>
+        <div class="contador"><button type="button" data-d="-1" aria-label="Menos personas">−</button><output id="f-personas">2</output><button type="button" data-d="1" aria-label="Más personas">+</button></div>
+      </div>
+    </div>
+    <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" autocomplete="given-name" placeholder="¿Cómo te llamas?"></div>
+    <button class="enviar" type="submit">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7a11 11 0 0 1-4.4-3.9c-.3-.5-1-1.5-1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.2 1.7 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Enviar por WhatsApp</button>
+    <p class="nota">Te confirmamos disponibilidad, precio y punto de encuentro.</p>
+  </form>
+</section>
+
+<!-- ================= POR QUÉ ================= -->
+<section class="aparece">
+  <h2 class="display"><small>Con nosotros</small>Viaja con quien conoce el camino</h2>
+  <div class="valores">
+    <div class="valor"><span class="num">01</span><div><b>Guías de aquí</b><span>Gente de Chaparral que conoce cada sendero, cueva y río.</span></div></div>
+    <div class="valor"><span class="num">02</span><div><b>Aventura con cuidado</b><span>Nos seguimos formando: en noviembre de 2026 hicimos curso de canyoning con la Asociación Colombiana de Canyoning.</span></div></div>
+    <div class="valor"><span class="num">03</span><div><b>Turismo sostenible</b><span>Cuidamos el territorio y a las comunidades que nos reciben.</span></div></div>
+  </div>
+</section>
+
+<!-- ================= QUÉ LLEVAR ================= -->
+<section class="aparece">
+  <h2 class="display"><small>Antes de salir</small>¿Qué llevo?</h2>
+  <p class="intro">Ve marcando mientras empacas.</p>
+  <div class="lista" id="lista">
+    <label><input type="checkbox"><span>Ropa cómoda</span></label>
+    <label><input type="checkbox"><span>Zapatos con agarre</span></label>
+    <label><input type="checkbox"><span>Ropa de cambio</span></label>
+    <label><input type="checkbox"><span>Vestido de baño</span></label>
+    <label><input type="checkbox"><span>Bloqueador</span></label>
+    <label><input type="checkbox"><span>Repelente</span></label>
+    <label><input type="checkbox"><span>Agua e hidratación</span></label>
+    <label><input type="checkbox"><span>Documento de identidad</span></label>
+  </div>
+  <p class="listo" id="listo"></p>
+</section>
+
+<!-- ================= UBICACIÓN ================= -->
+<section class="aparece">
+  <h2 class="display"><small>Cómo llegar</small>Te esperamos en Chaparral</h2>
+  <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Chaparral%2C%20Tolima%2C%20Colombia" target="_blank" rel="noopener">
+    <svg viewBox="0 0 440 180" aria-hidden="true">
+      <rect width="440" height="180" fill="#173f30"/>
+      <g fill="none" stroke="#2c6248" stroke-width="1.2"><path d="M-10 40c80-30 160 20 240 0s160-30 220 0"/><path d="M-10 70c80-30 160 20 240 0s160-30 220 0"/><path d="M-10 130c90 20 170-20 250 0s140 20 210 0"/><path d="M-10 160c90 20 170-20 250 0s140 20 210 0"/></g>
+      <path d="M-10 110c60-10 90 20 150 10s90-40 150-30 80 30 160 20" fill="none" stroke="#43c0b4" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M40 160c50-40 110-50 180-60" fill="none" stroke="#f6f0e2" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <g transform="translate(222 100)"><circle r="26" fill="#f4a53e" opacity=".18"/><path fill="#f4a53e" d="M0-30c-9 0-16 7-16 16C-16-2 0 14 0 14S16-2 16-14c0-9-7-16-16-16Z"/><circle cy="-14" r="6" fill="#0b241b"/></g>
+      <text x="252" y="80" font-family="Fraunces,serif" font-weight="700" font-size="18" fill="#f6f0e2">Chaparral</text>
+      <text x="252" y="98" font-family="Manrope,sans-serif" font-weight="600" font-size="11" fill="#a8b5a8">Sur del Tolima</text>
+    </svg>
+    <div><p>Abrir en Google Maps<span>El punto de encuentro lo coordinamos por WhatsApp</span></p><span class="flecha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+  </a>
+</section>
+
+<!-- ================= GUARDAR ================= -->
+<section class="aparece">
+  <h2 class="display"><small>No nos pierdas</small>Llévanos contigo</h2>
+  <div class="acciones">
+    <button class="accion" id="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Guardar contacto</button>
+    <button class="accion" id="compartir2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir con amigos</button>
+  </div>
+</section>
+
+<footer>
+  <p class="lema-grande display">Chaparral,<br><em>tierra de grandes.</em></p>
+  <p class="tags">#ChaparralTravel · #TurismoDeAventura · #ChaparralTolima</p>
+  <a class="firma" href="https://agenciapublicitariakalarca-tech.github.io/" target="_blank" rel="noopener">Página hecha por <b>kalarca</b></a>
+</footer>
+</div>
+
+<a class="flotante" id="flotante" href="#" data-wa="Hola Chaparral Travel 👋 Quiero información sobre sus planes." aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7a11 11 0 0 1-4.4-3.9c-.3-.5-1-1.5-1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.2 1.7 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+<div class="aviso" id="aviso"></div>
+
+<script>
+/* ====== DATOS: lo que se cambia para este cliente ====== */
+const WHATSAPP = "573143494191";
+const CONTACTO = { nombre:"Chaparral Travel", org:"Chaparral Travel Tour Operadora", tel:"+573143494191",
+  correo:"chaparraltraveltouroperadora@gmail.com", web:"https://www.instagram.com/chaparraltravel/" };
+
+/* foto: pon el nombre de un archivo de la carpeta fotos/ (ej. "fotos/salto.jpg"); vacío = ilustración */
+const PLANES = [
+  { id:"salto",  nombre:"Salto del Ángel", etiqueta:"Favorito", escena:"salto", foto:"",
+    texto:"Una experiencia triple A: agua, adrenalina y aventura en un solo lugar.", tags:["Cascada","Charco","Aventura"] },
+  { id:"tuluni", nombre:"Cuevas de Tuluní", etiqueta:"Ancestral", escena:"cueva", foto:"",
+    texto:"El mítico lugar ancestral y tesoro natural único del sur del Tolima.", tags:["Espeleología","Historia"] },
+  { id:"canyon", nombre:"Canyoning", etiqueta:"Nuevo", nuevo:true, escena:"canyon", foto:"",
+    texto:"Descenso de cañones entre rocas y agua. Pregunta por las próximas fechas.", tags:["Adrenalina","Cuerdas"] },
+  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", foto:"",
+    texto:"Frailejones, lagunas y niebla en la alta montaña de Chaparral.", tags:["Páramo","Caminata"] },
+  { id:"kayak", nombre:"Kayak", etiqueta:"Río", escena:"kayak", foto:"",
+    texto:"Rema por las aguas de nuestros ríos rodeado de montaña.", tags:["Río","Remo"] },
+  { id:"copete", nombre:"Cuevas de Copete", etiqueta:"Cueva", escena:"cueva2", foto:"",
+    texto:"Otra joya subterránea para explorar con linterna y buena compañía.", tags:["Cueva","Exploración"] },
+  { id:"mohan", nombre:"El Mohán", etiqueta:"Cascada", escena:"mohan", foto:"",
+    texto:"Una caída de agua escondida entre el bosque. Pura frescura.", tags:["Cascada","Sendero"] },
+  { id:"tigrera", nombre:"La Tigrera", etiqueta:"Naturaleza", escena:"tigrera", foto:"",
+    texto:"Naturaleza en estado puro al sur del Tolima. Pregúntanos por este plan.", tags:["Naturaleza"] },
+];
+
+/* ====== ILUSTRACIONES ====== */
+const C = {cielo1:"#f6c46a",cielo2:"#e8743b",m1:"#4a4a5e",m2:"#2f5a48",m3:"#1b4634",suelo:"#123a2b",agua:"#a6e6e0"};
+function base(cielo){
+  return `<defs><linearGradient id="k${cielo}" x1="0" y1="0" x2="0" y2="1">${
+    cielo==="noche"?'<stop offset="0" stop-color="#1b2f3d"/><stop offset="1" stop-color="#3d5a5a"/>':
+    cielo==="niebla"?'<stop offset="0" stop-color="#cfd9d4"/><stop offset="1" stop-color="#8fa79c"/>':
+    cielo==="dia"?'<stop offset="0" stop-color="#9fd8e0"/><stop offset="1" stop-color="#e9f3d8"/>':
+    '<stop offset="0" stop-color="#f6c46a"/><stop offset="1" stop-color="#e8743b"/>'}</linearGradient></defs>
+  <rect width="320" height="220" fill="url(#k${cielo})"/>`;
+}
+const ESCENAS = {
+  salto: () => base("tarde") + `
+    <circle cx="250" cy="60" r="26" fill="#fff3c9" opacity=".9"/>
+    <path fill="#6a4a5a" d="M0 120 50 80l40 20 50-50 50 40 40-20 90 60v90H0Z"/>
+    <path fill="#1d4a37" d="M120 220V90c10-10 20-12 30-6s20 2 30-4c10 8 14 20 14 40v100Z"/>
+    <rect x="146" y="88" width="22" height="110" fill="#e9fbff"/><g fill="#a6e6e0"><rect x="150" y="96" width="3" height="90"/><rect x="160" y="110" width="2" height="80"/></g>
+    <ellipse cx="157" cy="200" rx="60" ry="12" fill="#7fd3cb"/><ellipse cx="157" cy="198" rx="30" ry="5" fill="#fff" opacity=".6"/>
+    <path fill="#0f3326" d="M0 220v-40c30-8 60-4 90 10v30Zm320 0v-44c-40-6-80 0-110 18v26Z"/>
+    <g fill="#0b2a1f"><path d="m20 185 10-34 10 34Z"/><path d="m270 182 12-40 12 40Z"/><path d="m292 190 9-28 9 28Z"/></g>`,
+  cueva: () => base("noche") + `
+    <path fill="#2a2c35" d="M0 0h320v220H0Z" opacity=".6"/>
+    <path fill="#3b3a44" d="M0 220V60C40 20 100 0 160 0s120 20 160 60v160H250c0-60-40-120-90-120S70 160 70 220Z"/>
+    <g fill="#4a4954"><path d="m90 40 6 30 6-30Z"/><path d="m130 20 5 36 5-36Z"/><path d="m190 22 5 30 5-30Z"/><path d="m230 40 6 26 6-26Z"/></g>
+    <path fill="#f6c46a" opacity=".22" d="M152 150 60 200h70Z"/>
+    <g transform="translate(150 150)"><circle r="6" fill="#e8743b"/><rect x="-5" y="6" width="10" height="22" rx="4" fill="#e8743b"/><circle cx="2" cy="-2" r="2" fill="#fff3c9"/></g>
+    <path fill="#1e1f26" d="M0 220v-16c60-8 120 4 160 0s100-10 160 2v14Z"/>`,
+  cueva2: () => base("noche") + `
+    <path fill="#2f4c45" d="M0 220V90c50-40 100-60 160-60s110 20 160 60v130Z"/>
+    <path fill="#0d1416" d="M80 220c0-70 40-120 80-120s80 50 80 120Z"/>
+    <g fill="#1d4a37"><path d="M60 70c10-30 40-40 60-30-20 0-40 10-60 30Z"/><path d="M200 50c30-10 60 0 70 30-20-16-40-24-70-30Z"/></g>
+    <g stroke="#3f8f5a" stroke-width="2" fill="none"><path d="M110 105c-4 30 4 40 0 60"/><path d="M214 108c4 30-6 40 0 56"/></g>
+    <g fill="#f6c46a"><circle cx="150" cy="170" r="2"/><circle cx="170" cy="182" r="1.5"/><circle cx="140" cy="190" r="1.5"/></g>`,
+  canyon: () => base("dia") + `
+    <path fill="#8a6a4e" d="M0 220V20c30 10 60 40 80 90 10 30 14 70 20 110Z"/>
+    <path fill="#6d5340" d="M320 220V10c-30 20-60 50-90 110-10 30-16 70-20 100Z"/>
+    <path fill="#e9fbff" d="M100 220c10-50 20-80 50-110 20 30 40 60 60 110Z" opacity=".9"/>
+    <g fill="#a6e6e0"><path d="M130 220c6-30 14-60 22-80 4 30 6 60 4 80Z"/></g>
+    <path d="M150 0v110" stroke="#f4a53e" stroke-width="2.5"/>
+    <g transform="translate(150 96)"><circle r="6" fill="#f4a53e"/><path fill="#e8743b" d="M-6 6h12l2 18h-16Z"/><path d="M-8 24l-4 10M8 24l4 10" stroke="#e8743b" stroke-width="3"/></g>
+    <g fill="#3f8f5a"><path d="M20 60c10-10 30-10 40 0-10-4-30-4-40 0Z"/><path d="M262 50c10-10 30-10 40 0-10-4-30-4-40 0Z"/></g>`,
+  paramo: () => base("niebla") + `
+    <path fill="#7a948a" d="M0 110c60-40 120-50 180-30s100 10 140-10v150H0Z"/>
+    <ellipse cx="200" cy="130" rx="70" ry="10" fill="#9fd8e0"/>
+    <path fill="#4f7a5a" d="M0 150c80-20 160-20 320 10v60H0Z"/>
+    <rect y="96" width="320" height="18" fill="#fff" opacity=".35"/>
+    ${[40,80,120,250,290].map((x,i)=>{const h=40+(i%3)*14,y=200-h;return `<g><rect x="${x-3}" y="${y}" width="6" height="${h}" rx="2" fill="#5a4a3a"/><g fill="#b9c99a">${[0,40,80,120,160,200,240,280,320].map(a=>`<ellipse cx="${x}" cy="${y-6}" rx="4" ry="12" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="5" fill="#e3c86a"/></g>`}).join("")}`,
+  kayak: () => base("tarde") + `
+    <path fill="#4a4a5e" d="M0 110 60 70l50 30 60-50 60 40 90-30v90H0Z"/>
+    <path fill="#1d4a37" d="M0 140c60-20 120-10 180 0s100 0 140-10v90H0Z"/>
+    <path fill="#43c0b4" d="M0 220c30-40 80-60 160-60s130 30 160 60Z"/>
+    <g stroke="#e9fbff" stroke-width="2" opacity=".6" fill="none"><path d="M60 200c20-6 40-6 60 0"/><path d="M190 190c20-6 40-6 60 0"/></g>
+    <path fill="#e8743b" d="M110 186c30 8 70 8 100 0-6 8-20 12-50 12s-44-4-50-12Z"/>
+    <g transform="translate(160 176)"><circle cy="-14" r="6" fill="#f6f0e2"/><rect x="-5" y="-8" width="10" height="12" rx="3" fill="#f4a53e"/><path d="M-36 -20 36 6" stroke="#2b2b2b" stroke-width="3"/><rect x="-42" y="-26" width="10" height="10" rx="3" fill="#2b2b2b" transform="rotate(20 -37 -21)"/><rect x="32" y="0" width="10" height="10" rx="3" fill="#2b2b2b" transform="rotate(20 37 5)"/></g>`,
+  mohan: () => base("dia") + `
+    <path fill="#2f5a48" d="M0 220V40c40 10 80 0 120 20v160Zm320 0V30c-40 20-90 20-120 40v150Z"/>
+    <path fill="#163f2f" d="M110 220V70c20-10 70-10 100 0v150Z"/>
+    <path fill="#e9fbff" d="M146 70h28v120h-28Z"/><g fill="#a6e6e0"><rect x="152" y="74" width="3" height="110"/><rect x="164" y="80" width="2" height="100"/></g>
+    <ellipse cx="160" cy="196" rx="50" ry="10" fill="#7fd3cb"/>
+    <g fill="#3f8f5a">${[20,60,250,290].map(x=>`<circle cx="${x}" cy="60" r="26"/><circle cx="${x+14}" cy="90" r="22"/>`).join("")}</g>
+    <g fill="#0f3326"><path d="M0 220v-20c40-6 80 0 110 12v8Zm320 0v-22c-40-4-80 2-110 14v8Z"/></g>`,
+  tigrera: () => base("tarde") + `
+    <circle cx="80" cy="70" r="22" fill="#fff3c9" opacity=".9"/>
+    <path fill="#4a4a5e" d="M0 120 70 70l50 34 70-60 60 40 70-20v80H0Z"/>
+    <path fill="#2f5a48" d="M0 150c60-30 140-30 200-10s90 0 120-10v90H0Z"/>
+    <path fill="#1b4634" d="M0 180c80-20 160-10 320 10v30H0Z"/>
+    <g fill="#e8a33e"><path d="M196 162c10-8 30-8 40 0l6 10h-52Z"/></g>
+    <g fill="#0b2a1f">${[30,60,90,260,290].map((x,i)=>`<path d="m${x} ${190-i*2} 10-${30+i*4} 10 ${30+i*4}Z"/>`).join("")}</g>`
+};
+function escena(p){
+  if (p.foto) return `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">`;
+  return `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.nombre}">${ESCENAS[p.escena]()}</svg>`;
+}
+
+/* ====== WHATSAPP ====== */
+const wa = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+
+/* ====== TARJETAS ====== */
+const carril = document.getElementById("carril"), puntos = document.getElementById("puntos"), sel = document.getElementById("f-plan");
+PLANES.forEach((p,i) => {
+  carril.insertAdjacentHTML("beforeend", `
+    <article class="exp">
+      <div class="vista">${escena(p)}<span class="etiqueta ${p.nuevo?"nuevo":""}">${p.etiqueta}</span></div>
+      <div class="cuerpo"><h3>${p.nombre}</h3><p>${p.texto}</p>
+        <div class="niveles">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+        <a class="pedir" target="_blank" rel="noopener" href="${wa(`Hola Chaparral Travel 👋 Quiero información del plan *${p.nombre}*. ¿Qué fechas y precio tienen?`)}">Preguntar por este plan →</a>
+      </div>
+    </article>`);
+  puntos.insertAdjacentHTML("beforeend", `<i class="${i?"":"on"}"></i>`);
+  sel.insertAdjacentHTML("beforeend", `<option>${p.nombre}</option>`);
+});
+sel.insertAdjacentHTML("beforeend", `<option>Plan personalizado / grupo</option>`);
+carril.addEventListener("scroll", () => {
+  const w = carril.firstElementChild.offsetWidth + 14, i = Math.round(carril.scrollLeft / w);
+  puntos.querySelectorAll("i").forEach((d,j) => d.classList.toggle("on", j === i));
+}, {passive:true});
+
+/* ====== FORMULARIO ====== */
+const fecha = document.getElementById("f-fecha"), personas = document.getElementById("f-personas");
+const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+fecha.min = hoy.toISOString().slice(0,10);
+document.querySelectorAll(".contador button").forEach(b => b.onclick = () => {
+  personas.value = Math.max(1, Math.min(60, +personas.value + +b.dataset.d));
+});
+document.getElementById("reserva").onsubmit = ev => {
+  ev.preventDefault();
+  const nombre = document.getElementById("f-nombre").value.trim();
+  let f = "por definir";
+  if (fecha.value) f = new Date(fecha.value + "T12:00").toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
+  const msg = `Hola Chaparral Travel 👋${nombre ? ` Soy ${nombre}.` : ""}\nQuiero reservar:\n🏞️ Plan: *${sel.value}*\n📅 Fecha: ${f}\n👥 Personas: ${personas.value}\n¿Me cuentan disponibilidad y precio?`;
+  window.open(wa(msg), "_blank", "noopener");
+};
+
+/* ====== QUÉ LLEVAR (se recuerda en el teléfono) ====== */
+const cajas = [...document.querySelectorAll("#lista input")], listo = document.getElementById("listo");
+const guardado = JSON.parse(localStorage.getItem("ct-lista") || "[]");
+cajas.forEach((c,i) => { c.checked = !!guardado[i]; c.onchange = revisar; });
+function revisar(){
+  localStorage.setItem("ct-lista", JSON.stringify(cajas.map(c => c.checked)));
+  const n = cajas.filter(c => c.checked).length;
+  listo.textContent = n === cajas.length ? "¡Listo para la aventura! 🎒" : n ? `${n} de ${cajas.length} listos` : "";
+}
+revisar();
+
+/* ====== AVISO, COMPARTIR, CONTACTO ====== */
+const aviso = t => { const a = document.getElementById("aviso"); a.textContent = t; a.classList.add("ver"); setTimeout(() => a.classList.remove("ver"), 2200); };
+async function compartir(){
+  const datos = { title:"Chaparral Travel · Naturaleza y Aventura", text:"Mira los planes de aventura de Chaparral Travel 🏞️", url:location.href };
+  if (navigator.share) { try { await navigator.share(datos); } catch(e){} }
+  else { try { await navigator.clipboard.writeText(location.href); aviso("Enlace copiado ✓"); } catch(e){ aviso(location.href); } }
+}
+document.getElementById("compartir").onclick = compartir;
+document.getElementById("compartir2").onclick = compartir;
+document.getElementById("vcard").onclick = () => {
+  const v = ["BEGIN:VCARD","VERSION:3.0",`FN:${CONTACTO.nombre}`,`ORG:${CONTACTO.org}`,`TEL;TYPE=CELL:${CONTACTO.tel}`,
+    `EMAIL:${CONTACTO.correo}`,`URL:${location.href.startsWith("http") ? location.href : CONTACTO.web}`,"ADR:;;;Chaparral;Tolima;;Colombia","NOTE:Turismo de naturaleza y aventura","END:VCARD"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([v], {type:"text/vcard"})); a.download = "Chaparral-Travel.vcf"; a.click();
+  aviso("Abre el archivo para guardar el contacto");
+};
+
+/* ====== LOGO REAL (si existe logo.png) ====== */
+const img = new Image();
+img.onload = () => { const e = document.getElementById("emblema"); e.innerHTML = ""; img.alt = "Logo de Chaparral Travel"; e.appendChild(img); };
+img.src = "logo.png";
+
+/* ====== MOVIMIENTO ====== */
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const flot = document.getElementById("flotante"), cta = document.getElementById("cta");
+new IntersectionObserver(([e]) => flot.classList.toggle("ver", !e.isIntersecting)).observe(cta);
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("ya"); obs.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".aparece").forEach(el => obs.observe(el));
+if (!quieto) {
+  const capas = [...document.querySelectorAll(".capa")];
+  addEventListener("scroll", () => { const y = scrollY; if (y > 800) return;
+    capas.forEach(c => c.style.transform = `translateY(${y * c.dataset.v}px)`); }, {passive:true});
+}
+</script>
+</body>
+</html>
