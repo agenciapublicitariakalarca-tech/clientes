@@ -445,8 +445,12 @@ const PLANES = [
     texto:"El paraíso del espeleoturismo en Chaparral: estalactitas, estalagmitas y un mundo subterráneo por descubrir.", tags:["Cueva","Exploración"] },
   { id:"mohan", nombre:"Salto del Mohán", etiqueta:"Cascada", escena:"mohan", fotos:["fotos/el-mohan-1.jpg","fotos/el-mohan-2.jpg","fotos/el-mohan-3.jpg"],
     texto:"Una caída de agua alta entre paredes de roca y bosque, con su pozo al pie. Pura frescura.", tags:["Cascada","Pozo","Sendero"] },
-  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", fotos:["fotos/las-hermosas.jpg"], credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
-    texto:"Frailejones, lagunas y niebla en la alta montaña de Chaparral.", tags:["Páramo","Caminata"] },
+  { id:"hermosas", nombre:"La Marina y Las Hermosas", etiqueta:"Páramo", escena:"paramo", fotos:["fotos/las-hermosas.jpg"], credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
+    texto:"Desde La Marina subimos a la alta montaña de Las Hermosas: frailejones, lagunas y niebla.", tags:["Páramo","Caminata","Alta montaña"] },
+  { id:"cafe", nombre:"Ruta del Café y la Paz", etiqueta:"Cultura", nuevo:true, escena:"cafe",
+    texto:"Un recorrido por fincas cafeteras del sur del Tolima: el café de origen y las historias de paz de la región.", tags:["Café","Cultura","Paz"] },
+  { id:"pijao", nombre:"Ruta ancestral Pijao", etiqueta:"Ancestral", nuevo:true, escena:"pijao",
+    texto:"Camina el territorio del pueblo Pijao y conoce su memoria, sus lugares sagrados y su herencia.", tags:["Historia","Cultura","Caminata"] },
 ];
 
 /* ====== ILUSTRACIONES ====== */
@@ -460,6 +464,21 @@ function base(cielo){
   <rect width="320" height="220" fill="url(#k${cielo})"/>`;
 }
 const ESCENAS = {
+  cafe: () => base("dia") + `
+    <circle cx="262" cy="52" r="22" fill="#fff3c9" opacity=".9"/>
+    <path fill="#6f9a6a" d="M0 110c50-30 110-40 170-20s110 10 150-10v140H0Z"/>
+    <path fill="#3f7a4a" d="M0 150c70-24 150-28 230-10 40 8 70 6 90 0v80H0Z"/>
+    ${[0,1,2,3].map(r=>[...Array(9)].map((_,i)=>{const x=14+i*36+(r%2)*18,y=128+r*22;return `<g><ellipse cx="${x}" cy="${y}" rx="15" ry="9" fill="${r%2?'#1f5a35':'#2a6b3f'}"/><circle cx="${x-4}" cy="${y+2}" r="2.2" fill="#d23b2e"/><circle cx="${x+5}" cy="${y-1}" r="2" fill="#d23b2e"/></g>`}).join("")).join("")}
+    <g transform="translate(70 44)"><path fill="#fff" d="M0 8c10-10 22-12 34-6-8 0-14 4-18 8 8-2 16 0 22 6-10-2-22 0-30 4Z"/><circle cx="34" cy="3" r="1.6" fill="#2b4a43"/><path d="m36 4 6 1-6 2Z" fill="#f4a53e"/></g>`,
+  pijao: () => base("tarde") + `
+    <circle cx="80" cy="64" r="24" fill="#fff3c9" opacity=".85"/>
+    <path fill="#6a4a5a" d="M0 120 60 76l50 30 60-56 60 44 90-40v166H0Z"/>
+    <path fill="#2f5a48" d="M0 160c60-20 120-16 180 0s100 4 140-8v68H0Z"/>
+    <path fill="#8a7a6a" d="M150 210c-6-40 10-80 50-88s70 20 72 60c1 14-2 22-6 28Z"/>
+    <g fill="none" stroke="#3b2a22" stroke-width="3.2" stroke-linecap="round">
+      <path d="M212 168c0-6 6-8 10-4s2 12-6 12-14-8-12-18 14-16 24-10 12 22 2 30-30 6-30-12"/>
+      <path d="M176 196c6-10 14-10 18 0M244 194c4-8 12-8 16 0"/></g>
+    <g fill="#0b2a1f"><path d="m24 186 10-30 10 30Z"/><path d="m50 192 8-24 8 24Z"/></g>`,
   salto: () => base("tarde") + `
     <circle cx="250" cy="60" r="26" fill="#fff3c9" opacity=".9"/>
     <path fill="#6a4a5a" d="M0 120 50 80l40 20 50-50 50 40 40-20 90 60v90H0Z"/>
