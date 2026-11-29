@@ -445,8 +445,10 @@ const PLANES = [
     texto:"El paraíso del espeleoturismo en Chaparral: estalactitas, estalagmitas y un mundo subterráneo por descubrir.", tags:["Cueva","Exploración"] },
   { id:"mohan", nombre:"Salto del Mohán", etiqueta:"Cascada", escena:"mohan", fotos:["fotos/el-mohan-1.jpg","fotos/el-mohan-2.jpg","fotos/el-mohan-3.jpg"],
     texto:"Una caída de agua alta entre paredes de roca y bosque, con su pozo al pie. Pura frescura.", tags:["Cascada","Pozo","Sendero"] },
-  { id:"hermosas", nombre:"La Marina y Las Hermosas", etiqueta:"Páramo", escena:"paramo", fotos:["fotos/las-hermosas.jpg"], credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
-    texto:"Desde La Marina subimos a la alta montaña de Las Hermosas: frailejones, lagunas y niebla.", tags:["Páramo","Caminata","Alta montaña"] },
+  { id:"marina", nombre:"La Marina", etiqueta:"Montaña", nuevo:true, escena:"marina",
+    texto:"Corregimiento de montaña de Chaparral y puerta de entrada a Las Hermosas: paisaje campesino, ríos y aire fresco.", tags:["Montaña","Campo","Río"] },
+  { id:"hermosas", nombre:"Las Hermosas", etiqueta:"Páramo", escena:"paramo", fotos:["fotos/las-hermosas.jpg"], credito:"Foto: WebmasterRioblanco · CC BY-SA 3.0 · Wikimedia Commons",
+    texto:"Frailejones, lagunas y niebla en la alta montaña de Chaparral.", tags:["Páramo","Caminata","Alta montaña"] },
   { id:"cafe", nombre:"Ruta del Café y la Paz", etiqueta:"Cultura", nuevo:true, escena:"cafe",
     texto:"Un recorrido por fincas cafeteras del sur del Tolima: el café de origen y las historias de paz de la región.", tags:["Café","Cultura","Paz"] },
   { id:"pijao", nombre:"Ruta ancestral Pijao", etiqueta:"Ancestral", nuevo:true, escena:"pijao",
@@ -464,6 +466,14 @@ function base(cielo){
   <rect width="320" height="220" fill="url(#k${cielo})"/>`;
 }
 const ESCENAS = {
+  marina: () => base("dia") + `
+    <path fill="#7d9a8a" d="M0 100 70 50l50 30 70-60 60 40 70-30v120H0Z"/>
+    <path fill="#4f8a5a" d="M0 140c60-30 130-34 200-18s90 8 120 0v98H0Z"/>
+    <path d="M0 200c60-12 110-6 160 4s110 6 160-6v22H0Z" fill="#9fd8e0"/>
+    <g transform="translate(150 118)"><rect x="-14" y="0" width="28" height="22" fill="#f6f0e2"/><path d="M-18 0h36L0-14Z" fill="#c4553a"/><rect x="-4" y="10" width="8" height="12" fill="#5a4a3a"/></g>
+    <g transform="translate(196 124)"><rect x="-10" y="0" width="20" height="16" fill="#f6f0e2"/><path d="M-13 0h26L0-10Z" fill="#c4553a"/></g>
+    <g transform="translate(112 126)"><rect x="-9" y="0" width="18" height="14" fill="#f6f0e2"/><path d="M-12 0h24L0-9Z" fill="#c4553a"/></g>
+    <g fill="#1f5a35"><circle cx="60" cy="150" r="12"/><circle cx="250" cy="146" r="14"/><circle cx="276" cy="156" r="10"/></g>`,
   cafe: () => base("dia") + `
     <circle cx="262" cy="52" r="22" fill="#fff3c9" opacity=".9"/>
     <path fill="#6f9a6a" d="M0 110c50-30 110-40 170-20s110 10 150-10v140H0Z"/>
