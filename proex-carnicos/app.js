@@ -3,8 +3,8 @@
   'use strict';
 
   const CONFIG = {
-    whatsapp: '573046356119',          // 304 635 6119
-    telefonoVisible: '304 635 6119',
+    whatsapp: '573114794649',          // 311 479 4649 (antes 304 635 6119)
+    telefonoVisible: '311 479 4649',
     porPagina: 6,
     clave: 'proex-pedido-v1',
     kalarca: 'https://kalarca.com/',
